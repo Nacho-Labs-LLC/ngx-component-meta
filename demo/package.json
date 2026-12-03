@@ -7,7 +7,7 @@
     "dev": "node server.js"
   },
   "dependencies": {
-    "@nacho-labs/ngx-component-meta": "^0.1.0",
+    "@nacho-labs/ngx-component-meta": "^0.1.1",
     "typescript": "~5.7.0"
   }
 }
