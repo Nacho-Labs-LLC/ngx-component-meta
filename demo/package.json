@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "tsc -p smoke/tsconfig.json",
+    "test": "npm run build && node .smoke-build/consumer.js && node --test smoke/server.test.mjs"
   },
   "dependencies": {
-    "@nacho-labs/ngx-component-meta": "^0.1.0",
-    "typescript": "~5.7.0"
+    "@nacho-labs/ngx-component-meta": "^0.1.1",
+    "typescript": "~7.0.2"
   }
 }

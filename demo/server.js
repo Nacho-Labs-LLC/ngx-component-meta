@@ -2,7 +2,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, parseAll, lint, computeStats } from '../dist/index.js';
+// Standalone demos use their installed published package. Root E2E explicitly
+// selects the local build so it continues to test the source under review.
+const { parse, parseAll, lint, computeStats } = await import(
+  process.env.NGX_META_LOCAL_BUILD === '1'
+    ? '../dist/index.js'
+    : '@nacho-labs/ngx-component-meta'
+);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -102,5 +108,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Demo running at http://localhost:${PORT}`);
+  console.log(`Demo running at http://localhost:${server.address().port}`);
 });
