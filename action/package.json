@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node ../scripts/build-action.mjs"
+    "build": "node ../scripts/build-action.mjs",
+    "test": "node --test smoke.test.mjs"
   },
   "dependencies": {
-    "@actions/core": "^1.10.0",
-    "@actions/github": "^6.0.0"
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
   }
 }

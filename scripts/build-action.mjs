@@ -7,6 +7,25 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 const actionEntry = path.join(repoRoot, 'action', 'src', 'index.ts');
 
+// The action has its own manifest/lock. Do not silently fall back to the root
+// development toolkit when its independently deployed dependencies are absent.
+for (const name of ['core', 'github']) {
+  if (
+    !fs.existsSync(
+      path.join(
+        repoRoot,
+        'action',
+        'node_modules',
+        '@actions',
+        name,
+        'package.json',
+      ),
+    )
+  ) {
+    throw new Error('Run npm ci --prefix action before building the action.');
+  }
+}
+
 function getOutdir(argv) {
   const outdirFlagIndex = argv.indexOf('--outdir');
   if (outdirFlagIndex === -1) {
@@ -24,6 +43,7 @@ function getOutdir(argv) {
 const outdir = getOutdir(process.argv.slice(2));
 
 await build({
+  absWorkingDir: repoRoot,
   entryPoints: [actionEntry],
   outfile: path.join(outdir, 'index.cjs'),
   bundle: true,

@@ -14,6 +14,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'node demo/server.js',
+    env: { NGX_META_LOCAL_BUILD: '1' },
     port: 3000,
     reuseExistingServer: !process.env.CI,
     cwd: __dirname,

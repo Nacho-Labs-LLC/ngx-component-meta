@@ -1,5 +1,31 @@
 # ngx-component-meta/diff Action
 
+## Building and verifying the committed runner
+
+From the repository root, using the existing Node >=20.19 support floor:
+
+```sh
+npm ci
+npm ci --prefix action --engine-strict
+npm run build
+npm run build:action
+npm test --prefix action
+```
+
+The root supplies esbuild and the parser's compiler API dependency. The action
+supplies its own locked toolkit graph; the builder refuses a silent fallback to
+root-only toolkit dependencies. Both build entrypoints (`npm run build:action`
+and `npm run build --prefix action`) produce identical `action/dist/index.cjs`
+bytes. Commit that artifact whenever its sources or dependency graph change.
+
+The toolkit's core 3 / github 9 public exports are ESM-only. esbuild bundles them
+into the CJS artifact referenced by `action.yml`, still targeting Node 20. The
+scoped lock retains the root's existing Node-20-compatible transitive resolution
+(including content-type 2); an unconstrained fresh resolution can select
+content-type 3, which requires Node 22. Do not raise the runner floor implicitly.
+CI performs scoped clean installs, deterministic artifact comparisons, and runs
+the real CJS bundle against a loopback comment API (no live GitHub calls).
+
 A GitHub Action that detects breaking changes in Angular component APIs using [ngx-component-meta](https://github.com/nickcash/ngx-component-meta).
 
 ## Inputs
